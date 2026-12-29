@@ -49,16 +49,16 @@ bool ForestContext(uintptr_t& field) noexcept {
     char scene[32]{};
     std::array<uint8_t,4096> flags{};
     // 此入口会在换图初始化和读档时执行，不能要求 busy==0、有效玩家、mini-map
-    // 或当前脚下地点已经就绪。Build 26290169 的加载器 29B871 先清空旧事件盒数组，
-    // 29BEF6..29BF1E 复制目标场景名，29C531 再调用 system.MapReinit；因此此时当前场景名与
+    // 或当前脚下地点已经就绪。Build 27638952 的加载器 29BA51 先清空旧事件盒数组，
+    // 29C0D6..29C0FE 复制目标场景名，29C711 再调用 system.MapReinit；因此此时当前场景名与
     // 当前数组足以确认对象归属。依赖稳态的旧图保护反而会错过第一次 OBJECT_setting。
-    // 已审核的四十个剧情盒资源默认 flag=2、type=0；原生装载器 27FB78 读入
-    // flag 后又在 27FB90 对 type=0 置 bit2，所以 Reinit 之前它们本就禁用。
+    // 已审核的四十个剧情盒资源默认 flag=2、type=0；原生装载器 27FD58 读入
+    // flag 后又在 27FD70 对 type=0 置 bit2，所以 Reinit 之前它们本就禁用。
     // 此钩子阻止后续显式重新启用，而不是等玩家已碰到机关后再逐帧补救。
-    if (!ForestRead(g_forestBase+0xC62458,field) || field<0x10000 ||
+    if (!ForestRead(g_forestBase+0xC62468,field) || field<0x10000 ||
         !ForestRead(field+field_layout::kSceneNameLength,length) || length!=6 ||
         !ForestString(field+field_layout::kSceneName,scene) || std::strcmp(scene,forest::kScene) ||
-        !ForestRead(g_forestBase+0xC624A8,savedata) || savedata<0x10000 ||
+        !ForestRead(g_forestBase+0xC624B8,savedata) || savedata<0x10000 ||
         !ForestRead(savedata+0x11100+12*4,taggedChapter) ||
         taggedChapter<forest::kIntegerTag || taggedChapter>(forest::kIntegerTag|9u) ||
         !ForestReadBytes(savedata+0x100,flags.data(),flags.size())) return false;
@@ -74,7 +74,7 @@ bool ForestContainsEvent(uintptr_t field,const char* name) noexcept {
     if (!ForestRead(field+field_layout::kEventObjects,array) || array<0x10000 ||
         !ForestRead(field+field_layout::kEventObjectCount,count) || !count || count>4096 ||
         count>(std::numeric_limits<uintptr_t>::max()-array)/sizeof(uintptr_t)) return false;
-    // 与 49F6EB..49F755 原生名称查找一致，只接受当前场景真实登记的同名对象。
+    // 与 49F9BB..49FA25 原生名称查找一致，只接受当前场景真实登记的同名对象。
     // 不解引用目标对象之外的脚本、成员列表或碰撞结构，不修改 EventBox 自身。
     for (uint64_t i=0;i<count;++i) {
         uintptr_t object=0;
@@ -128,8 +128,8 @@ extern "C" void Sky2ForestBeforeEnable(uintptr_t context) noexcept {
 // 将只读验证与挂钩安装分离，使合成映像测试能够覆盖实际使用的入口常量，
 // 防止签名字节已经更新、安装入口却仍指向旧版 RVA 的遗漏。
 static bool ValidateForestNativeLayout(uintptr_t gameBase) noexcept {
-    // Build 26290169 已逐指令核对 VM 栈字段和事件对象 +0x1E8 禁用位，两个
-    // 原生尾跳均仍进入事件对象刷新函数 0x27EBA0；这里只改本次 VM 临时参数。
+    // Build 27638952 已逐指令核对 VM 栈字段和事件对象 +0x1E8 禁用位，两个
+    // 原生尾跳均仍进入事件对象刷新函数 0x27ED80；这里只改本次 VM 临时参数。
     // 验证入口的 VM 参数布局、启用/禁用两条原生尾跳及加载期场景身份提交顺序。
     // 任意字节不符均不安装，调用方必须因 Ready()==false 而禁止迷途之森目标。
     const unsigned char entry[]={
@@ -139,8 +139,8 @@ static bool ValidateForestNativeLayout(uintptr_t gameBase) noexcept {
     const unsigned char operation[]={
         0x49,0x8B,0x09,0x48,0x85,0xC9,0x74,0x3A,0x8B,0x81,0xE8,0x01,0x00,0x00,0x85,0xDB,
         0x74,0x18,0x83,0xE0,0xFD,0x89,0x81,0xE8,0x01,0x00,0x00,0x48,0x8B,0x5C,0x24,0x30,
-        0x48,0x83,0xC4,0x20,0x5F,0xE9,0x21,0xF4,0xDD,0xFF,0x83,0xC8,0x02,0x89,0x81,0xE8,
-        0x01,0x00,0x00,0x48,0x8B,0x5C,0x24,0x30,0x48,0x83,0xC4,0x20,0x5F,0xE9,0x09,0xF4,
+        0x48,0x83,0xC4,0x20,0x5F,0xE9,0x31,0xF3,0xDD,0xFF,0x83,0xC8,0x02,0x89,0x81,0xE8,
+        0x01,0x00,0x00,0x48,0x8B,0x5C,0x24,0x30,0x48,0x83,0xC4,0x20,0x5F,0xE9,0x19,0xF3,
         0xDD,0xFF
     };
     const unsigned char sceneCommit[]={
@@ -149,7 +149,7 @@ static bool ValidateForestNativeLayout(uintptr_t gameBase) noexcept {
         0x00,0x00,0x89,0x86,0x88,0x01,0x00,0x00
     };
     return ForestMatches(gameBase+forest::kEnableBuiltinRva,entry) &&
-        ForestMatches(gameBase+0x49F755,operation) && ForestMatches(gameBase+0x29BEF6,sceneCommit);
+        ForestMatches(gameBase+0x49FA25,operation) && ForestMatches(gameBase+0x29C0D6,sceneCommit);
 }
 
 bool InstallForestRevisitGuard(uintptr_t gameBase) noexcept {

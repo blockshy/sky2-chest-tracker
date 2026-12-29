@@ -204,6 +204,18 @@
       "product": "Sky2ChestTracker",
       "path": "plugins/Sky2ChestTracker.asi",
       "sha256": "fc999189464a8176d055603ed3f79679f75bca9e54799c6c93568fa3f1c5e135"
+    },
+    {
+      "type": "standalone-proxy",
+      "product": "Sky2ChestTracker",
+      "path": "xinput1_4.dll",
+      "sha256": "a5e01bd8634556799006d84f4d0857895e520cd550d8f7134243117e5466b150"
+    },
+    {
+      "type": "asi-plugin",
+      "product": "Sky2ChestTracker",
+      "path": "plugins/Sky2ChestTracker.asi",
+      "sha256": "b67e15eedb7143e627ed6603bc691b2e253f7a86d139a684841857f338eb7058"
     }
   ]
 }

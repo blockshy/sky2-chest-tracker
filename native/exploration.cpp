@@ -1,5 +1,5 @@
 // 探索辅助：仅调整原生地图显示和运行时传送菜单；绝不批量写入存档／剧情旗标。
-// 地址、结构和调用约定仅适用于已验证完整 SHA-256 的游戏 1.5.0.0（Steam build 26290169）。
+// 地址、结构和调用约定仅适用于已验证完整 SHA-256 的游戏 1.6.0.0（Steam build 27638952）。
 #include "field_layout.h"
 // 已逐指令核对原生 alpha、显示构建及调用点：对象字段和寄存器分配保持不变；
 // 所有 RVA 按实际调用目标重新定位，不能将任意新版 EXE 哈希加入后直接沿用旧地址。
@@ -144,10 +144,10 @@ static bool CommitNativeTravelVisibility(uintptr_t manager, const NativeTravelSn
 }
 
 extern "C" bool Sky2BeforeBuildTravel(uintptr_t manager, uintptr_t caller) noexcept {
-    // 1.5.0.0 初始化调用 0x2A0042 没有先运行 MapJumpState，不能沿用过期登记结果。
+    // 1.6.0.0 初始化调用 0x2A0222 没有先运行 MapJumpState，不能沿用过期登记结果。
     // 只接受已核对的三处原生调用，或完整实时刷新在同线程同步Build期间授予的许可。
-    const bool afterStateScript = caller == g_explorationBase + 0x3DBE98 ||
-        caller == g_explorationBase + 0x3DC411 || caller == g_explorationBase + 0x3DC7BA;
+    const bool afterStateScript = caller == g_explorationBase + 0x3DC068 ||
+        caller == g_explorationBase + 0x3DC5E1 || caller == g_explorationBase + 0x3DC98A;
     if (!afterStateScript && !g_travelExplicitBuild) return false;
     // 全传送清单只观察游戏已经执行完成的规则，不为探测目的重跑有副作用的脚本。
     // 即使玩家关闭“未到访传送点”的地图补显开关，清单仍需准确读取原生禁用状态。
@@ -211,7 +211,7 @@ extern "C" bool Sky2BeforeBuildTravel(uintptr_t manager, uintptr_t caller) noexc
 // 精确限定直接分块调用：递归处理子节点时沿用原生 alpha，不再次查询区块或扩大处理范围。
 extern "C" float Sky2MapAlpha(void*, uintptr_t map, uintptr_t node, float alpha,
                               uintptr_t caller, uintptr_t chunk) noexcept {
-    if (!g_mapReveal.load(std::memory_order_relaxed) || caller != g_explorationBase + 0x3F27AD)
+    if (!g_mapReveal.load(std::memory_order_relaxed) || caller != g_explorationBase + 0x3F297D)
         return alpha;
     uintptr_t chunks = 0, chunkNode = 0;
     uint64_t count = 0;
@@ -244,8 +244,8 @@ void InstallExploration(uintptr_t gameBase) noexcept {
         0x00,0x00,0xF3,0x41,0x0F,0x59,0x59,0x38,0xE8,0xD3,0xEA,0xFF,0xFF,0x49,0x83,0xC1,
         0x50
     };
-    auto target = reinterpret_cast<void*>(gameBase + 0x3F1280);
-    if (Matches(gameBase + 0x3F1280, mapEntry) && Matches(gameBase + 0x3F2790, mapCall) &&
+    auto target = reinterpret_cast<void*>(gameBase + 0x3F1450);
+    if (Matches(gameBase + 0x3F1450, mapEntry) && Matches(gameBase + 0x3F2960, mapCall) &&
         MH_CreateHook(target, reinterpret_cast<void*>(&Sky2MapAlphaShim), &Sky2NextMapAlpha) == MH_OK) {
         if (MH_EnableHook(target) == MH_OK) g_mapAvailable.store(true);
         else MH_RemoveHook(target);

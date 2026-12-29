@@ -37,7 +37,7 @@ Loader 是独立的 MIT 开源项目；本 Mod 的非商业许可不改变它的
 2. 将需要保存的日志与返程历史复制到新 ASI 数据目录；遇到同名文件先比较，保留两份备份，不覆盖来源不明的数据。
 3. 确认备份完整后，只清理能够确认属于旧 ASI 的文件，保留其他 Mod 内容。
 
-移动文件不会改变兼容范围。Ver.1.05 只读取 `26290169` 构建的返程记录，旧 `25721473` 及无后缀记录继续保留；不要通过改名或改指纹让旧记录参与新游戏的返程。
+移动文件不会改变兼容范围。Ver.1.06 只读取 `27638952` 构建的返程记录，旧 `26290169`、`25721473` 及无后缀记录继续保留；不要通过改名或改指纹让旧记录参与新游戏的返程。
 
 ## 故障排查与兼容范围
 
@@ -49,4 +49,4 @@ Loader 是独立的 MIT 开源项目；本 Mod 的非商业许可不改变它的
 | 返程历史为空 | 当前游戏构建及分发的数据目录是否一致；旧构建记录不自动导入 |
 | 加入其他 Mod 后异常 | 退出游戏，备份并移走其他 Mod，仅保留本插件复测 |
 
-日志位置为 `plugins/Sky2ChestTracker/tracker.log`。当前构建的实测状态见 [Ver.1.05 兼容性记录](https://github.com/blockshy/sky2-chest-tracker/blob/main/docs/GAME_1_5_0_COMPATIBILITY.md)，隔离加载测试的能力边界见 [插件验证说明](https://github.com/blockshy/sky2-chest-tracker/blob/main/docs/PLUGIN_TESTING.md)。
+日志位置为 `plugins/Sky2ChestTracker/tracker.log`。隔离加载测试的覆盖范围见 [插件验证说明](https://github.com/blockshy/sky2-chest-tracker/blob/main/docs/PLUGIN_TESTING.md)。

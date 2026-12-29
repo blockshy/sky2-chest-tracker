@@ -19,6 +19,7 @@ PWSH = shutil.which('pwsh')
 PS51 = Path(os.environ.get('SystemRoot', 'C:/Windows')) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
 EXE_HASH = read_game_version()['exe_sha256']
 PREVIOUS_EXE_HASH = read_game_version()['previous_exe_sha256']
+LEGACY_104_EXE_HASH = read_game_version()['legacy_104_exe_sha256']
 LEGACY_EXE_HASH = read_game_version()['legacy_exe_sha256']
 LOADER_HASH = '031a3e5576d91dce1e438d36b9a3d462c7334ab4791990a8ff1e3ddc0e132daf'
 PAYLOADS = {'standalone-proxy': b'synthetic chest proxy', 'asi-plugin': b'synthetic chest ASI', 'asi-loader': b'synthetic verified UAL'}
@@ -95,7 +96,7 @@ class InstallerFixture(unittest.TestCase):
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
             files.append(dict(path=path, sha256=digest(data)))
-        manifest = dict(schema=2, type=kind, product=product, version='9.7.4' if kind == 'asi-loader' else '0.6.1',
+        manifest = dict(schema=2, type=kind, product=product, version='9.7.4' if kind == 'asi-loader' else '0.6.3',
                         path=binary, sha256=digest(PAYLOADS[kind]), exe_sha256=EXE_HASH, files=files)
         self.write_json(package / 'installer/manifest.json', manifest)
         known = []

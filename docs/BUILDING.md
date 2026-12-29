@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [实现说明](ARCHITECTURE.md) · [测试说明](TESTING.md)
 
-当前版本为 **0.6.2**，目标为游戏 **Ver.1.05 / EXE 1.5.0.0 / Steam build 26290169**。现成 Mod 的文件复制见 [安装指南](INSTALLATION.md)，此页面向修改源码的开发者。
+当前版本为 **0.6.3**，目标为游戏 **Ver.1.06 / EXE 1.6.0.0 / Steam build 27638952**。现成 Mod 的文件复制见 [安装指南](INSTALLATION.md)，此页面向修改源码的开发者。
 
 ## 准备环境
 
@@ -28,7 +28,7 @@
 | `travel_catalog.h` | 原生传送目标与地区归属 |
 | `map_localization.h`、`travel_localization.h` | 八种语言的官方地点名称 |
 
-`native/game_version.h` 是当前 EXE、文件版本与 build 的权威来源。运行时、构建和目录指纹必须一致。仅更新这个头文件不能完成新游戏适配；地址、对象字段及脚本资源核验要求见 [兼容性记录](GAME_1_5_0_COMPATIBILITY.md)。
+`native/game_version.h` 是当前 EXE、文件版本与 build 的权威来源。运行时、构建和目录指纹必须一致。仅更新这个头文件不能完成新游戏适配；地址、对象字段及脚本资源核验要求见 [兼容性记录](GAME_1_6_0_COMPATIBILITY.md)。
 
 ## 手动配置与编译
 

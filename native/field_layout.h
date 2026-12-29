@@ -1,9 +1,9 @@
 #pragma once
 #include <cstdint>
 
-// Ver.1.05（EXE 1.5.0.0 / Steam build 26290169）的 fieldmap::Manager 布局。
+// Ver.1.06（EXE 1.6.0.0 / Steam build 27638952）的 fieldmap::Manager 布局。
 // 这里只描述场景管理器；菜单、玩家 Actor、地点表和存档对象不是同一类型，
-// 不能把本次部分字段前移 8 字节的规律应用到那些对象。调用者必须先通过完整
+// 本次与 Ver.1.05 的字段偏移一致，各类对象仍需分别核对。调用者必须先通过完整
 // EXE 指纹及自身挂钩签名验证，再从实时全局关系取得管理器，禁止缓存对象地址。
 namespace tracker::field_layout {
 inline constexpr uintptr_t kSceneRoot = 0x100;       // 当前场景根节点；原生地图更新读取此指针。

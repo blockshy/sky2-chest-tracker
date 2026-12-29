@@ -2,7 +2,9 @@
 import json
 import os
 import unittest
-from installer_fixture_support import InstallerFixture, PWSH, PS51, PAYLOADS, OLD, FOREIGN, LAYOUT, digest, valid_record, PREVIOUS_EXE_HASH, LEGACY_EXE_HASH
+from installer_fixture_support import (InstallerFixture, PWSH, PS51, PAYLOADS, OLD, FOREIGN, LAYOUT,
+                                       digest, valid_record, PREVIOUS_EXE_HASH, LEGACY_104_EXE_HASH,
+                                       LEGACY_EXE_HASH)
 
 
 @unittest.skipUnless(os.name == 'nt' and PWSH, '需要 Windows PowerShell 环境')
@@ -77,6 +79,10 @@ class AsiSafety(InstallerFixture):
 
     def test_older_game_records_remain_owned_after_two_game_updates(self):
         """加入上一版指纹时仍保留更早发行版归属，避免第二次升级遗失旧记录。"""
+        self.assert_historical_records_preserved(LEGACY_104_EXE_HASH)
+
+    def test_earliest_game_records_remain_owned_after_three_game_updates(self):
+        """从 Ver.1.03.2 直接升级时，旧收据及返程记录仍应被正确识别。"""
         self.assert_historical_records_preserved(LEGACY_EXE_HASH)
 
     def assert_historical_records_preserved(self, exe_hash):

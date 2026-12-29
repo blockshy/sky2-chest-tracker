@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [操作指南](USAGE.md) · [传送与返程](TRAVEL.md) · [ASI 与 Loader](ASI_LOADER.md)
 
-本文对应 **[0.6.2 Release](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.2)**，目标游戏为 **Ver.1.05**（EXE **1.5.0.0**，Steam build **26290169**）。0.6.1 附件仅支持 Ver.1.04，不能用于本次补丁。请下载 Release 中的预编译安装包，GitHub 的 **Source code** 包不能直接安装。详细验证状态见 [兼容性记录](https://github.com/blockshy/sky2-chest-tracker/blob/main/docs/GAME_1_5_0_COMPATIBILITY.md)。
+[0.6.3 最终版](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.3) 适配 **Ver.1.06**（EXE **1.6.0.0**，Steam build **27638952**）。本 Mod 已停更，不支持后续游戏版本。仍使用 Ver.1.05 的玩家请下载 [0.6.2](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.2)。请选择对应的预编译安装包，GitHub 的 **Source code** 包不能直接安装。
 
 ## 开始前
 
@@ -26,7 +26,7 @@
    └─ LICENSES.txt               项目与第三方许可
 ```
 
-从 Steam 启动游戏，左上角应显示宝箱追踪面板和 `0.6.2`；按 `F7` 可切换显隐。不要同时保留宝箱 `.asi`。
+从 Steam 启动游戏，左上角应显示宝箱追踪面板和 `0.6.3`；按 `F7` 可切换显隐。不要同时保留宝箱 `.asi`。
 
 ## 安装 ASI 版
 
@@ -79,6 +79,6 @@ Loader 只需安装一次，不随每次宝箱更新重复替换。游戏目录�
 | 独立版 | `Sky2ChestTracker/` |
 | ASI | `plugins/Sky2ChestTracker/` |
 
-Ver.1.05 使用 `revisit-return-26290169.dat` 和 `revisit-history-26290169/`。Ver.1.04 的 `25721473` 文件及更早无构建后缀的记录应原样保留；新版本不读取旧构建的返程记录。不要改名或修改记录指纹。
+Ver.1.06 使用 `revisit-return-27638952.dat` 和 `revisit-history-27638952/`。Ver.1.05 的 `26290169`、Ver.1.04 的 `25721473` 文件及更早无构建后缀的记录应原样保留；新版本不读取旧构建的返程记录。不要改名或修改记录指纹。
 
 旧 ASI 数据若位于 `Sky2Mods/Sky2ChestTracker/`，按 [旧数据整理](ASI_LOADER.md#旧数据整理) 备份处理。返程记录不绑定存档栏位，也不是完整游戏存档，详见 [传送指南](TRAVEL.md#返程记录与重启)。

@@ -38,14 +38,14 @@ struct Fixture {
         tracker::g_revisitGuardInstalled.store(true);
         tracker::SetRevisitEventGuardActive(true);
         tracker::SetExperimentalRevisitTripActive(false);
-        Put(image, 0xC5EDC8, Address(tables));
+        Put(image, 0xC5EDD8, Address(tables));
         Put(tables, 0x108, Address(holder)); Put(holder, 8, Address(file));
         Put(file, 0x10, Address(rows)); Put(file, 0x20, Address(headers));
         Put(headers, 0x48, uint32_t{120}); Put(headers, 0x4C, uint32_t{571});
         Put(rows, chest.row * 120, reinterpret_cast<uintptr_t>(chest.scene.data()));
         Put(rows, chest.row * 120 + 8, reinterpret_cast<uintptr_t>(chest.name.data()));
         Put(rows, chest.row * 120 + 0x10, chest.scriptParameter);
-        Put(image, 0xC62458, Address(field)); Put(image, 0xC624A8, Address(savedata));
+        Put(image, 0xC62468, Address(field)); Put(image, 0xC624B8, Address(savedata));
         std::memcpy(field.data() + 0x168, chest.scene.data(), chest.scene.size());
         Put(field, 0x188, static_cast<uint32_t>(chest.scene.size()));
         Put(field, 0x640, Address(sceneData));
@@ -259,7 +259,7 @@ int main() {
         void* noAccess = VirtualAlloc(nullptr, 4096, MEM_COMMIT | MEM_RESERVE, PAGE_NOACCESS);
         Check(noAccess != nullptr, "allocate guarded page");
         if (noAccess) {
-            Put(fixture.image, 0xC62458, reinterpret_cast<uintptr_t>(noAccess));
+            Put(fixture.image, 0xC62468, reinterpret_cast<uintptr_t>(noAccess));
             fixture.Run(chest.row);
             Check(fixture.callerStack == before, "unreadable scene rejected");
             VirtualFree(noAccess, 0, MEM_RELEASE);

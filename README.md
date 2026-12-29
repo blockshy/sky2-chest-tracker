@@ -2,17 +2,21 @@
 
 《空之轨迹 the 2nd》宝箱与探索辅助 Mod：追踪遗漏宝箱，查看本周目与继承记录，并通过全传送清单前往其他地点、返回出发位置。
 
-当前版本为 **[0.6.2](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.2)**，适配 **游戏 Ver.1.05**（EXE 文件版本 **1.5.0.0**，Steam build **26290169**）。验证结果见 [Ver.1.05 兼容性记录](https://github.com/blockshy/sky2-chest-tracker/blob/main/docs/GAME_1_5_0_COMPATIBILITY.md)。
+> [!IMPORTANT]
+> **停更说明**
+>
+> 本 Mod 自 [0.6.3](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.3) 起停止更新。**Ver.1.06 是最后支持的游戏版本**（EXE 文件版本 **1.6.0.0**，Steam build **27638952**）。今后发布的游戏补丁和新版本均不再适配或提供支持。
 
 **快速入口：[安装、更新与卸载指南](docs/INSTALLATION.md)**
 
 | Mod 版本 | 对应游戏 | 状态 |
 | --- | --- | --- |
-| [0.6.2](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.2) | Ver.1.05 · EXE 1.5.0.0 · build 26290169 | 当前版本 |
+| [0.6.3](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.3) | Ver.1.06 · EXE 1.6.0.0 · build 27638952 | 最终版 |
+| [0.6.2](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.2) | Ver.1.05 · EXE 1.5.0.0 · build 26290169 | 已发布，仅供该旧游戏构建 |
 | [0.6.1](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.1) | Ver.1.04 · EXE 1.4.0.0 · build 25721473 | 已发布，仅供该旧游戏构建 |
 | [0.6.0](https://github.com/blockshy/sky2-chest-tracker/releases/tag/v0.6.0) | Ver.1.03.2 · EXE 1.3.2.0 · build 25386012 | 历史版本 |
 
-游戏界面的 `Ver.1.05` 与 Windows 文件属性中的 `1.5.0.0` 是两种编号，指向这里核验的同一构建。Mod 按完整 EXE 指纹校验兼容性，旧安装包不能用于新补丁。
+游戏界面的 `Ver.1.06` 与 Windows 文件属性中的 `1.6.0.0` 对应同一构建。Mod 按完整 EXE 指纹校验兼容性，旧安装包不能用于新补丁。
 
 ## 功能
 
